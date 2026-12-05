@@ -17,7 +17,7 @@ const opt = (name, fallback) => {
   const i = args.indexOf(`--${name}`);
   return i >= 0 && args[i + 1] !== undefined ? args[i + 1] : fallback;
 };
-const dbPath = process.env.DB_PATH ?? "/data/maiora.db";
+const dbPath = process.env.DB_PATH ?? "/data/resume.db";
 const outDir = opt("out", "/backup/db");
 const label = opt("label", "");
 
@@ -25,7 +25,7 @@ const stamp = new Date()
   .toISOString()
   .replace(/[-:]/g, "")
   .replace(/\.\d+Z$/, "Z"); // 20261115T120000Z
-const name = `maiora-${stamp}.db`;
+const name = `resume-${stamp}.db`;
 const tmp = join(outDir, `.tmp-${name}`);
 mkdirSync(outDir, { recursive: true });
 

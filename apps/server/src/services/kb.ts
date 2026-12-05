@@ -10,7 +10,7 @@ import {
   type KbTree,
   type KbUploadResult,
   kbEntryInput,
-} from "@maiora/schema";
+} from "@resume/schema";
 import { asc, eq, isNull } from "drizzle-orm";
 import type { Db } from "../db/client.js";
 import { kbEntries, kbFolders } from "../db/schema.js";

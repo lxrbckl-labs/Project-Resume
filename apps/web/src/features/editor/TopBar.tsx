@@ -187,7 +187,7 @@ export function TopBar() {
 
   useEffect(() => {
     const previous = document.title;
-    document.title = `${title} · Maiora`;
+    document.title = `${title} · Resume`;
     return () => {
       document.title = previous;
     };

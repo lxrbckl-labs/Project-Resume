@@ -1,5 +1,5 @@
 /** The build instructions agents follow for this resume: the global ones, and its own. */
-import type { Instruction } from "@maiora/schema";
+import type { Instruction } from "@resume/schema";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ListChecksIcon, PencilIcon, PlusIcon, Trash2Icon } from "lucide-react";
 import { type FormEvent, useState } from "react";

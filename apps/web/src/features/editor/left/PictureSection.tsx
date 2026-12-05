@@ -1,5 +1,5 @@
 /** The portrait: upload, visibility and shape. */
-import type { Picture } from "@maiora/schema";
+import type { Picture } from "@resume/schema";
 import { ImageIcon, ImagePlusIcon, Trash2Icon } from "lucide-react";
 import { type ChangeEvent, useId, useRef, useState } from "react";
 import { toast } from "sonner";

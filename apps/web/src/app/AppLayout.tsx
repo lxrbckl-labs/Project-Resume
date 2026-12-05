@@ -48,7 +48,7 @@ import { PageAsideProvider, usePageAside } from "./page-aside";
 import { ThemeToggle } from "./ThemeToggle";
 
 /** The open-source project, opened from the version beside the name. */
-const REPO_URL = "https://github.com/lxrbckl-labs/Project-Maiora";
+const REPO_URL = "https://github.com/lxrbckl-labs/Project-Resume";
 
 const NAV = [
   { to: "/", label: "Resumes", icon: FileText, group: "Build", tour: "nav-resumes" },
@@ -141,7 +141,7 @@ function AccountMenu() {
           <DropdownMenuTrigger asChild>
             <SidebarMenuButton size="lg" tooltip="Account" aria-label={`Account: ${username}`}>
               <span
-                className="grid size-8 shrink-0 place-items-center rounded-lg bg-muted text-sm font-medium uppercase"
+                className="grid size-8 shrink-0 place-items-center rounded-lg bg-muted text-sm font-medium uppercase transition-[width,height] group-data-[collapsible=icon]:size-10"
                 aria-hidden="true"
               >
                 {username.slice(0, 1) || "?"}
@@ -238,12 +238,12 @@ function Shell() {
           {/* The name plate: the logo and name are a label (no click, focus or selection); the
               version beside the name is a link to the project's source. */}
           <div className="flex items-center gap-2 overflow-hidden p-2 select-none group-data-[collapsible=icon]:p-0">
-            <LogoMark />
+            <LogoMark className="transition-[width,height] group-data-[collapsible=icon]:size-10" />
             {/* The name's box is trimmed to its capitals (no space above the M or below the
                 baseline), so centring it puts the letters, not the line, level with the logo. */}
             <span className="flex min-w-0 flex-1 items-baseline gap-1.5 leading-none group-data-[collapsible=icon]:hidden">
               <span className="font-heading text-[2rem] font-semibold tracking-tight whitespace-nowrap [text-box:trim-both_cap_alphabetic]">
-                Maiora
+                Resume
               </span>
               <a
                 href={REPO_URL}
@@ -266,7 +266,10 @@ function Shell() {
       </Sidebar>
       {/* The body is a rounded panel of its own height: it scrolls inside, the window does not. */}
       <SidebarInset className="h-svh min-w-0 overflow-hidden md:h-[calc(100svh-1rem)] md:border">
-        <div data-app-scroller className="min-h-0 flex-1 overflow-y-auto overscroll-none">
+        <div
+          data-app-scroller
+          className="min-h-0 flex-1 overflow-y-auto overscroll-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
           {/* See-through: the page scrolls underneath and shows blurred. */}
           <header className="sticky top-0 z-10 flex h-14 shrink-0 items-center gap-2 border-b bg-transparent px-3 backdrop-blur-[16px] md:px-4">
             <SidebarTrigger aria-label="Toggle navigation" data-tour="nav-toggle" />
@@ -274,7 +277,7 @@ function Shell() {
               orientation="vertical"
               className="mr-1 data-vertical:h-4 data-vertical:self-center"
             />
-            <span className="truncate text-sm font-medium">{current?.label ?? "Maiora"}</span>
+            <span className="truncate text-sm font-medium">{current?.label ?? "Resume"}</span>
             <div className="ml-auto flex items-center gap-1">
               <ThemeToggle />
               <AsideToggle />

@@ -1,4 +1,4 @@
-import type { Resume } from "@maiora/schema";
+import type { Resume } from "@resume/schema";
 import { useQueryClient } from "@tanstack/react-query";
 import { useCallback, useSyncExternalStore } from "react";
 import { ApiFailure } from "@/lib/api";

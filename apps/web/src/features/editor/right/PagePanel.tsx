@@ -1,5 +1,5 @@
 /** Paper format, margins and small rendering options. */
-import { LEVEL_TYPES, type Metadata } from "@maiora/schema";
+import { LEVEL_TYPES, type Metadata } from "@resume/schema";
 import { FileIcon } from "lucide-react";
 import { useId } from "react";
 import {

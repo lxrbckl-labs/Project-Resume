@@ -1,5 +1,5 @@
 {
-  "name": "project-maiora",
+  "name": "project-resume",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -10,7 +10,7 @@
   },
   "scripts": {
     "build": "pnpm -r build",
-    "build:schema": "pnpm --filter @maiora/schema build",
+    "build:schema": "pnpm --filter @resume/schema build",
     "dev": "pnpm build:schema && pnpm -r --parallel dev",
     "test": "pnpm build:schema && pnpm -r test",
     "lint": "biome check .",

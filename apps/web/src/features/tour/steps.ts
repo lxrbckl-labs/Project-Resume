@@ -29,7 +29,7 @@ export const TOUR_STEPS: TourStep[] = [
   {
     id: "welcome",
     route: "/",
-    title: "Welcome to Maiora",
+    title: "Welcome to Resume",
     body: "This short tour shows the main screens. Use Next and Back, or the arrow keys. Press Esc to leave at any time.",
     placement: "bottom",
   },

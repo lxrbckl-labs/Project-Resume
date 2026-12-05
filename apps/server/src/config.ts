@@ -21,21 +21,21 @@ export class ConfigError extends Error {}
 
 /** Development sign-in, used only when the environment sets none and this is not production. */
 export const DEV_USERNAME = "admin";
-export const DEV_PASSWORD = "maiora";
+export const DEV_PASSWORD = "resume";
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env, version = "0.0.0"): Config {
   const NODE_ENV = (env.NODE_ENV ?? "development") as Config["NODE_ENV"];
-  const username = env.MAIORA_USERNAME?.trim();
-  const password = env.MAIORA_PASSWORD;
+  const username = env.RESUME_USERNAME?.trim();
+  const password = env.RESUME_PASSWORD;
   if (NODE_ENV === "production") {
     if (!username || !password)
       throw new ConfigError(
-        "MAIORA_USERNAME and MAIORA_PASSWORD must be set: they are the one account's sign-in.",
+        "RESUME_USERNAME and RESUME_PASSWORD must be set: they are the one account's sign-in.",
       );
     if (password.length < 12)
-      throw new ConfigError("MAIORA_PASSWORD must be at least 12 characters.");
+      throw new ConfigError("RESUME_PASSWORD must be at least 12 characters.");
     if (password === DEV_PASSWORD)
-      throw new ConfigError("MAIORA_PASSWORD is the development password; choose another.");
+      throw new ConfigError("RESUME_PASSWORD is the development password; choose another.");
   }
   return {
     NODE_ENV,

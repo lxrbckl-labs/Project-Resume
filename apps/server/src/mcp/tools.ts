@@ -19,7 +19,7 @@ import {
   SECTION_TYPES,
   TEMPLATES,
   templateInfo,
-} from "@maiora/schema";
+} from "@resume/schema";
 import { z } from "zod";
 import { AppError } from "../errors.js";
 import type { Services } from "../services/index.js";
@@ -210,7 +210,7 @@ const startHere: ToolDef = {
     const tree = kb.tree();
     const rules = instructions.applicable();
     const text = [
-      "MAIORA: a self-hosted resume builder for one person. You operate it for them: everything they can do in the app, you can do with these tools.",
+      "RESUME: a self-hosted resume builder for one person. You operate it for them: everything they can do in the app, you can do with these tools.",
       `You are signed in as "${ctx.actor.label}" with a ${ctx.scope === "write" ? "read and write" : "READ-ONLY"} token. Every change you make is recorded in their activity log under that name.`,
       "",
       "WHAT IS HERE",

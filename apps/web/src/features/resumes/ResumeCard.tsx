@@ -1,4 +1,4 @@
-import type { ResumeSummary } from "@maiora/schema";
+import type { ResumeSummary } from "@resume/schema";
 import {
   Copy,
   ExternalLink,

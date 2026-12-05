@@ -1,4 +1,3 @@
-import type { Actor, ApiError } from "@maiora/schema";
 import { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
 import {
@@ -6,6 +5,7 @@ import {
   type CallToolResult,
   ListToolsRequestSchema,
 } from "@modelcontextprotocol/sdk/types.js";
+import type { Actor, ApiError } from "@resume/schema";
 import { type Context, Hono } from "hono";
 import { z } from "zod";
 import { AppError } from "../errors.js";
@@ -15,7 +15,7 @@ import { TOOLS, type ToolContext, type ToolDef } from "./tools.js";
 const MAX_TEXT = 60_000;
 
 const INSTRUCTIONS =
-  "Maiora is a resume builder for one person. You operate it for them. Call start_here first: it gives the job in order, the rules (never invent facts) and the user's build instructions.";
+  "Resume is a resume builder for one person. You operate it for them. Call start_here first: it gives the job in order, the rules (never invent facts) and the user's build instructions.";
 
 /** Tokens allowed 120 calls at once, refilled at 2 per second. */
 function createRateLimiter() {
@@ -148,7 +148,7 @@ export function mcpRoutes(services: Services, origin: (c: Context) => string): H
     if (!token) {
       c.header(
         "WWW-Authenticate",
-        header ? 'Bearer realm="maiora", error="invalid_token"' : 'Bearer realm="maiora"',
+        header ? 'Bearer realm="resume", error="invalid_token"' : 'Bearer realm="resume"',
       );
       const error: ApiError = {
         code: "unauthenticated",
@@ -176,7 +176,7 @@ export function mcpRoutes(services: Services, origin: (c: Context) => string): H
     const actor: Actor = { type: "agent", label: agentLabel(c, token.name), tokenId: token.id };
     const ctx: ToolContext = { services, actor, scope: token.scope, origin: origin(c) };
     const server = new Server(
-      { name: "maiora", version: services.config.VERSION },
+      { name: "resume", version: services.config.VERSION },
       { capabilities: { tools: {} }, instructions: INSTRUCTIONS },
     );
     server.setRequestHandler(ListToolsRequestSchema, async () => ({ tools: toolList }));

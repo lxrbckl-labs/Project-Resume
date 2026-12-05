@@ -1,4 +1,4 @@
-import type { ApiError } from "@maiora/schema";
+import type { ApiError } from "@resume/schema";
 
 const STATUS: Record<ApiError["code"], number> = {
   unauthenticated: 401,

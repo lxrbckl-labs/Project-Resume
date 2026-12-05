@@ -1,4 +1,4 @@
-import { TRASH_DAYS_DEFAULT, TRASH_DAYS_OPTIONS } from "@maiora/schema";
+import { TRASH_DAYS_DEFAULT, TRASH_DAYS_OPTIONS } from "@resume/schema";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Bell, History, KeyRound, LayoutDashboard, LogOut, Trash2, User } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -350,9 +350,9 @@ function AccountTab() {
           Account
         </h2>
         <p className="text-sm text-muted-foreground">
-          Maiora has one user. The username and password are set by the container's environment
-          variables (<code className="font-mono text-xs">MAIORA_USERNAME</code> and{" "}
-          <code className="font-mono text-xs">MAIORA_PASSWORD</code>): change them there and restart
+          Resume has one user. The username and password are set by the container's environment
+          variables (<code className="font-mono text-xs">RESUME_USERNAME</code> and{" "}
+          <code className="font-mono text-xs">RESUME_PASSWORD</code>): change them there and restart
           the container.
         </p>
       </div>

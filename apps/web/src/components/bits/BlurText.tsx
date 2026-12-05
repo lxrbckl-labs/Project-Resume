@@ -1,7 +1,7 @@
 /**
  * React Bits: BlurText (TS + Tailwind) — https://reactbits.dev/text-animations/blur-text
  * Licence: see ./LICENSE.md (MIT + Commons Clause).
- * Changes for Maiora: none to the behaviour (only this header, non-null assertions on
+ * Changes for Resume: none to the behaviour (only this header, non-null assertions on
  * indexed reads for the repo's stricter TypeScript settings; the 'use client' directive is
  * dropped). It has no colours of its own (inherits the text colour) and already honours
  * prefers-reduced-motion by showing the final state. The hover options are left off by callers.

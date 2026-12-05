@@ -1,5 +1,5 @@
 /** The content pane: what the resume says. An icon rail jumps between its sections. */
-import { SECTION_TYPES } from "@maiora/schema";
+import { SECTION_TYPES } from "@resume/schema";
 import { ImageIcon, UserIcon } from "lucide-react";
 import { useMemo } from "react";
 import { useEditor } from "../context";

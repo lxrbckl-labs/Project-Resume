@@ -1,5 +1,5 @@
 /** Fonts for the body text and the headings. */
-import { FONT_FAMILIES, type Metadata } from "@maiora/schema";
+import { FONT_FAMILIES, type Metadata } from "@resume/schema";
 import { TypeIcon } from "lucide-react";
 import { useId } from "react";
 import {

@@ -1,7 +1,7 @@
 /**
  * React Bits: SpotlightCard (TS + Tailwind) — https://reactbits.dev/components/spotlight-card
  * Licence: see ./LICENSE.md (MIT + Commons Clause).
- * Changes for Maiora: the dark/light `theme` palettes (hard-coded hex) are replaced by one palette
+ * Changes for Resume: the dark/light `theme` palettes (hard-coded hex) are replaced by one palette
  * of theme tokens (--card, --border, --foreground); default padding and radius are left to the
  * caller; class names are merged with `cn`. Reduced motion and keyboard focus were already
  * handled upstream (the light jumps instead of easing, and follows :focus-visible).

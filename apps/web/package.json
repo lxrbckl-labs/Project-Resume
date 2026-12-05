@@ -1,5 +1,5 @@
 {
-  "name": "@maiora/web",
+  "name": "@resume/web",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -15,7 +15,7 @@
     "@dnd-kit/sortable": "10.0.0",
     "@dnd-kit/utilities": "3.2.2",
     "@fontsource-variable/geist": "5.3.0",
-    "@maiora/schema": "workspace:*",
+    "@resume/schema": "workspace:*",
     "@tanstack/react-query": "5.107.1",
     "@tiptap/extension-link": "3.34.0",
     "@tiptap/extension-underline": "3.34.0",

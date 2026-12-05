@@ -31,7 +31,7 @@ import type {
   UpdateResumeInput,
   Version,
   VersionSummary,
-} from "@maiora/schema";
+} from "@resume/schema";
 
 export class ApiFailure extends Error {
   constructor(
@@ -54,7 +54,7 @@ async function request<T>(method: string, path: string, body?: unknown): Promise
     keepalive: typeof payload === "string" && payload.length < 60_000,
     credentials: "same-origin",
     headers: {
-      ...(method === "GET" ? {} : { "X-Requested-With": "maiora" }),
+      ...(method === "GET" ? {} : { "X-Requested-With": "resume" }),
       ...(body !== undefined && !isForm ? { "Content-Type": "application/json" } : {}),
     },
     body: payload,

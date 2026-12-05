@@ -9,7 +9,7 @@ import { createServer } from "node:net";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { serve } from "@hono/node-server";
-import { sampleResumeData, TEMPLATES } from "@maiora/schema";
+import { sampleResumeData, TEMPLATES } from "@resume/schema";
 import { extractText, getDocumentProxy } from "unpdf";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { loadConfig } from "../src/config.js";
@@ -37,7 +37,7 @@ describe.skipIf(!findChromium(process.env.CHROMIUM_PATH ?? ""))("PDF text for pa
     const config = loadConfig(
       {
         NODE_ENV: "test",
-        DATA_DIR: mkdtempSync(join(tmpdir(), "maiora-")),
+        DATA_DIR: mkdtempSync(join(tmpdir(), "resume-")),
         PORT: String(await freePort()),
       },
       "9.9.9",

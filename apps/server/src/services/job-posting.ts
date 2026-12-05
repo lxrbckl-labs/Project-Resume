@@ -1,6 +1,6 @@
 import { lookup } from "node:dns/promises";
 import { isIP } from "node:net";
-import type { JobPosting, JobPostingInput } from "@maiora/schema";
+import type { JobPosting, JobPostingInput } from "@resume/schema";
 import { AppError } from "../errors.js";
 import { nowIso } from "../ids.js";
 

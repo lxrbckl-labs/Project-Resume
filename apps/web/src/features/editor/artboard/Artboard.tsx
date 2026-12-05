@@ -3,7 +3,7 @@
  * at true paper size, scaled with a CSS transform. Two iframes take turns: the new render loads
  * in the hidden one and is swapped in when ready, so typing never flashes the page.
  */
-import { renderResumeHtml } from "@maiora/schema";
+import { renderResumeHtml } from "@resume/schema";
 import { MaximizeIcon, MinusIcon, PlusIcon } from "lucide-react";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";

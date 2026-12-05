@@ -12,7 +12,7 @@ jobs:
     uses: lxrbckl-labs/.github/.github/workflows/dockerhub-build-push.yml@main
     secrets: inherit
     with:
-      image_name: maiora
+      image_name: resume
       dockerfile: deploy/Dockerfile
       caller_event_name: ${{ github.event_name }}
       caller_commit_message: ${{ github.event.head_commit.message }}

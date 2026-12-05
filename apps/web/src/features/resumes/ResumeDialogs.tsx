@@ -1,4 +1,4 @@
-import type { ResumeSummary } from "@maiora/schema";
+import type { ResumeSummary } from "@resume/schema";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Copy, FilePlus2, Sparkles } from "lucide-react";
 import { type FormEvent, useEffect, useId, useState } from "react";

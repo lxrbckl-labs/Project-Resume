@@ -1,4 +1,4 @@
-import type { AuditEntry } from "@maiora/schema";
+import type { AuditEntry } from "@resume/schema";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import {
   BookOpenText,

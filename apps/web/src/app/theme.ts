@@ -7,7 +7,7 @@ import { useCallback, useSyncExternalStore } from "react";
 
 export type Theme = "light" | "dark";
 
-const KEY = "maiora-theme";
+const KEY = "resume-theme";
 const listeners = new Set<() => void>();
 
 function read(): Theme {

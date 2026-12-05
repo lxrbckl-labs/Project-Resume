@@ -1,6 +1,6 @@
 /**
  * The resume document. The shape follows Reactive Resume's `packages/schema/src/resume/data.ts`
- * (MIT, copyright Amruth Pillai; see docs/LICENSE-reactive-resume.txt), trimmed to what Maiora
+ * (MIT, copyright Amruth Pillai; see docs/LICENSE-reactive-resume.txt), trimmed to what Resume
  * renders: no stylesheet rules, no structured dates (periods are plain text), three templates.
  */
 import { z } from "zod";

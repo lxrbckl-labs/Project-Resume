@@ -1,4 +1,4 @@
-// The backup sidecar: copies of Maiora's data onto the external drives, from inside Docker.
+// The backup sidecar: copies of Resume's data onto the external drives, from inside Docker.
 //
 // Why a container and not a host job: on macOS a launchd job needs a privacy grant (TCC) to read or write an external
 // drive. A container reaches the drives through Docker's own file sharing, so a sidecar in the same compose project
@@ -14,7 +14,7 @@
 //      changed, so only new files are copied, and nothing is ever removed from the copies
 //   5. the retention ladder on both db/ directories
 //   6. status files in /backup/status: last-snapshot.json and sidecar.json (the heartbeat the healthcheck reads)
-// A target is used only when it carries the .maiora-backup-target marker, so an unmounted drive (an empty mount
+// A target is used only when it carries the .resume-backup-target marker, so an unmounted drive (an empty mount
 // point) is reported as a failure instead of quietly filling the internal disk.
 import { execFile } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -37,7 +37,7 @@ const env = (k, d) => (process.env[k] !== undefined && process.env[k] !== "" ? p
 const INTERVAL = Math.max(60, Number(env("BACKUP_INTERVAL_SECONDS", 86400)));
 const BACKUPS = env("BACKUP_MOUNT", "/backup");
 const UPLOADS = env("UPLOADS_DIR", "/data/uploads");
-const MARKER = ".maiora-backup-target";
+const MARKER = ".resume-backup-target";
 const COPY = env("BACKUP_COPY_MOUNT", "/copy");
 const LADDER = {
   allHours: Number(env("RETAIN_ALL_HOURS", 2)),
@@ -67,10 +67,10 @@ function writeStatus(name, obj) {
   renameSync(tmp, join(dir, `${name}.json`));
 }
 
-// Snapshot names (maiora-YYYYMMDDTHHMMSSZ.db) that fall outside the retention ladder. The newest three always stay.
+// Snapshot names (resume-YYYYMMDDTHHMMSSZ.db) that fall outside the retention ladder. The newest three always stay.
 function ladderVictims(dir, nowSec) {
   const names = readdirSync(dir)
-    .filter((n) => /^maiora-\d{8}T\d{6}Z\.db$/.test(n))
+    .filter((n) => /^resume-\d{8}T\d{6}Z\.db$/.test(n))
     .sort()
     .reverse();
   const now = new Date(nowSec * 1000);
@@ -78,7 +78,7 @@ function ladderVictims(dir, nowSec) {
   const seen = { h: new Set(), d: new Set(), w: new Set(), m: new Set() };
   const victims = [];
   names.forEach((name, i) => {
-    const at = name.slice("maiora-".length);
+    const at = name.slice("resume-".length);
     const y = +at.slice(0, 4),
       mo = +at.slice(4, 6),
       d = +at.slice(6, 8);

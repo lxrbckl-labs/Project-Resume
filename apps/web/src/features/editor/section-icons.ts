@@ -1,4 +1,4 @@
-import type { CustomSectionType } from "@maiora/schema";
+import type { CustomSectionType } from "@resume/schema";
 import {
   AwardIcon,
   BadgeCheckIcon,

@@ -26,7 +26,7 @@ export const DEFAULT_NOTIFICATION_PREFS: NotificationPrefs = {
   seconds: 4,
 };
 
-const KEY = "maiora-notifications";
+const KEY = "resume-notifications";
 const listeners = new Set<() => void>();
 
 function read(): NotificationPrefs {

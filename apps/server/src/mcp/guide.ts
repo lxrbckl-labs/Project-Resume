@@ -1,8 +1,8 @@
 /** The setup guide for agents, served as GET /agents.txt. */
 export function agentGuide(origin: string): string {
-  return `# Maiora for agents
+  return `# Resume for agents
 
-Maiora is a self-hosted resume builder for one person. It has no AI inside: you operate it
+Resume is a self-hosted resume builder for one person. It has no AI inside: you operate it
 through its MCP endpoint, on your own subscription, and can do what its user can do in the app.
 
 Endpoint:  POST ${origin}/mcp   (MCP Streamable HTTP, stateless, JSON responses)
@@ -13,12 +13,12 @@ Optional:  X-Agent-Label: <your name>   (shown in the user's activity log)
 ## Connect
 
 Claude Code:
-  claude mcp add --transport http maiora ${origin}/mcp --header "Authorization: Bearer <token>"
+  claude mcp add --transport http resume ${origin}/mcp --header "Authorization: Bearer <token>"
 
 Codex (~/.codex/config.toml):
-  [mcp_servers.maiora]
+  [mcp_servers.resume]
   url = "${origin}/mcp"
-  bearer_token_env_var = "MAIORA_TOKEN"
+  bearer_token_env_var = "RESUME_TOKEN"
 
 ## Use
 

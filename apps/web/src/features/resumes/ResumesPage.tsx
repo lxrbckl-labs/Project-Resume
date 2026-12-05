@@ -1,4 +1,4 @@
-import type { ResumeFilter, ResumeSummary } from "@maiora/schema";
+import type { ResumeFilter, ResumeSummary } from "@resume/schema";
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { FilePlus2, FileText, Filter, Plus, Search, SearchX, Trash2, X } from "lucide-react";
 import { useState } from "react";

@@ -1,10 +1,10 @@
 // Put a database snapshot back as the live database. Run it with the app stopped (docs/deploy.md, "Restore"):
 //   docker compose ... stop app
-//   docker compose ... run --rm --no-deps --entrypoint node backup /app/tools/restore-db.mjs --from /backup/db/maiora-<stamp>.db
+//   docker compose ... run --rm --no-deps --entrypoint node backup /app/tools/restore-db.mjs --from /backup/db/resume-<stamp>.db
 //   docker compose ... start app
 //
 // It never deletes anything. The current database (and its -wal and -shm files) is moved aside to
-// maiora.db.before-restore-<stamp> first; remove those by hand once the restore is confirmed good.
+// resume.db.before-restore-<stamp> first; remove those by hand once the restore is confirmed good.
 // The snapshot is checked against the sha256 in its manifest (the .json beside it) and with
 // PRAGMA integrity_check before it is used, and again after the copy.
 
@@ -27,7 +27,7 @@ const opt = (name) => {
   return i >= 0 ? args[i + 1] : undefined;
 };
 const from = opt("from");
-const target = process.env.DB_PATH ?? "/data/maiora.db";
+const target = process.env.DB_PATH ?? "/data/resume.db";
 const die = (message) => {
   console.error(`restore-db: ${message}`);
   process.exit(1);
@@ -57,7 +57,7 @@ if (problem) die(`the snapshot fails integrity_check: ${problem}`);
 
 // The app must not be running: an open database would keep writing to the file being replaced. While it runs,
 // the server refreshes a heartbeat file beside the database every 20 seconds and removes it on a clean stop.
-const heartbeat = join(dirname(target), ".maiora-live");
+const heartbeat = join(dirname(target), ".resume-live");
 if (existsSync(heartbeat) && !args.includes("--force")) {
   const age = Math.round((Date.now() - statSync(heartbeat).mtimeMs) / 1000);
   if (age < 90)

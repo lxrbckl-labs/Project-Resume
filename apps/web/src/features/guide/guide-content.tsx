@@ -69,7 +69,7 @@ const code = (text: string): GuideBlock => ({ type: "code", text });
 export const GUIDE: GuideSection[] = [
   {
     id: "overview",
-    title: "What Maiora is",
+    title: "What Resume is",
     icon: Compass,
     subsections: [
       {
@@ -77,7 +77,7 @@ export const GUIDE: GuideSection[] = [
         title: "What it does",
         blocks: [
           p(
-            "Maiora is a resume builder that you host yourself. It is made for one person. You keep a knowledge base of facts about your career. Resumes are built from those facts, tailored to job postings, shared with private links and downloaded as PDFs.",
+            "Resume is a resume builder that you host yourself. It is made for one person. You keep a knowledge base of facts about your career. Resumes are built from those facts, tailored to job postings, shared with private links and downloaded as PDFs.",
           ),
           p(
             "You can do all of this by hand. You can also connect an AI agent and let it do the building and tailoring while you review the result.",
@@ -121,7 +121,7 @@ export const GUIDE: GuideSection[] = [
         title: "There is no AI inside",
         blocks: [
           p(
-            "The app contains no AI. An agent runs on your own subscription and operates Maiora through its MCP address, with a token you create in [[Settings]]. See “Connecting an agent” below.",
+            "The app contains no AI. An agent runs on your own subscription and operates Resume through its MCP address, with a token you create in [[Settings]]. See “Connecting an agent” below.",
           ),
           p(
             "Agents are told to use only what is in your knowledge base and never to invent facts. Every change an agent makes is recorded with its name, and you can undo it.",
@@ -133,7 +133,7 @@ export const GUIDE: GuideSection[] = [
         title: "One user, your server",
         blocks: [
           p(
-            "Maiora has one account. Your resumes, knowledge base and uploaded pictures are stored on the server that runs it.",
+            "Resume has one account. Your resumes, knowledge base and uploaded pictures are stored on the server that runs it.",
           ),
         ],
       },
@@ -995,7 +995,7 @@ export const GUIDE: GuideSection[] = [
         title: "What you need",
         blocks: [
           p(
-            "An agent is a program such as Claude Code or Codex that can use MCP servers. It runs on your own subscription. It reaches Maiora at the MCP address, which is the address of your server followed by `/mcp`, and signs in with a token.",
+            "An agent is a program such as Claude Code or Codex that can use MCP servers. It runs on your own subscription. It reaches Resume at the MCP address, which is the address of your server followed by `/mcp`, and signs in with a token.",
           ),
         ],
       },
@@ -1040,7 +1040,7 @@ export const GUIDE: GuideSection[] = [
             "The token dialog shows this command with your server’s address and the new secret filled in. Select [[Copy command]] and run it in a terminal.",
           ),
           code(
-            'claude mcp add --transport http maiora https://your-server/mcp --header "Authorization: Bearer <token>"',
+            'claude mcp add --transport http resume https://your-server/mcp --header "Authorization: Bearer <token>"',
           ),
         ],
       },
@@ -1048,9 +1048,9 @@ export const GUIDE: GuideSection[] = [
         id: "agents-other",
         title: "Connect Codex and other agents",
         blocks: [
-          p("For Codex, add this to `~/.codex/config.toml` and put the secret in `MAIORA_TOKEN`."),
+          p("For Codex, add this to `~/.codex/config.toml` and put the secret in `RESUME_TOKEN`."),
           code(
-            '[mcp_servers.maiora]\nurl = "https://your-server/mcp"\nbearer_token_env_var = "MAIORA_TOKEN"',
+            '[mcp_servers.resume]\nurl = "https://your-server/mcp"\nbearer_token_env_var = "RESUME_TOKEN"',
           ),
           p(
             "Any other MCP client connects the same way: the MCP address over HTTP, with the header `Authorization: Bearer <token>`. The full guide for agents is on your server at `/agents.txt`.",
@@ -1206,7 +1206,7 @@ export const GUIDE: GuideSection[] = [
         title: "Light and dark theme",
         blocks: [
           p(
-            "The sun or moon button in the header switches between the light and the dark theme. The first time, Maiora follows what your device uses.",
+            "The sun or moon button in the header switches between the light and the dark theme. The first time, Resume follows what your device uses.",
           ),
         ],
       },
@@ -1215,7 +1215,7 @@ export const GUIDE: GuideSection[] = [
         title: "Account, password and signing out",
         blocks: [
           p(
-            "Maiora has one user. The username and password are set where the server is run, with the settings `MAIORA_USERNAME` and `MAIORA_PASSWORD`. To change them, change those settings and restart the server.",
+            "Resume has one user. The username and password are set where the server is run, with the settings `RESUME_USERNAME` and `RESUME_PASSWORD`. To change them, change those settings and restart the server.",
           ),
           p(
             "[[Sign out]] is in [[Account]] and in the menu at the bottom of the left sidebar. It ends the session in this browser. Agent tokens keep working.",
@@ -1356,7 +1356,7 @@ export const GUIDE: GuideSection[] = [
         title: "How do I change my password?",
         blocks: [
           p(
-            "The password is not changed in the app. Change `MAIORA_PASSWORD` where the server is run and restart the server.",
+            "The password is not changed in the app. Change `RESUME_PASSWORD` where the server is run and restart the server.",
           ),
         ],
       },

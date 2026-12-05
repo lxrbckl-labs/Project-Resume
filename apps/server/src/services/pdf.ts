@@ -1,7 +1,7 @@
 import { existsSync, readdirSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
-import { type ResumeData, renderResumeHtml } from "@maiora/schema";
+import { type ResumeData, renderResumeHtml } from "@resume/schema";
 import type { Browser } from "puppeteer-core";
 import type { Config } from "../config.js";
 import { AppError } from "../errors.js";

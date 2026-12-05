@@ -9,8 +9,8 @@
  *   pnpm seed:views --clear    remove every sample view this script added
  *
  * Sample rows are marked by a visitor hash starting with "sample-", which is how --clear finds
- * them; views recorded by the app are never touched. Environment: MAIORA_DB (default
- * ./data/maiora.db). The dev server can stay running.
+ * them; views recorded by the app are never touched. Environment: RESUME_DB (default
+ * ./data/resume.db). The dev server can stay running.
  */
 import { existsSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -19,7 +19,7 @@ import { resolve } from "node:path";
 const require = createRequire(new URL("../apps/server/package.json", import.meta.url));
 const Database = require("better-sqlite3");
 
-const path = resolve(process.env.MAIORA_DB ?? "data/maiora.db");
+const path = resolve(process.env.RESUME_DB ?? "data/resume.db");
 if (!existsSync(path)) {
   console.error(`No database at ${path}. Start the app once (pnpm dev) and run pnpm seed first.`);
   process.exit(1);

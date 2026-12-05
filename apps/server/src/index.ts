@@ -22,16 +22,16 @@ function version(): string {
 
 try {
   const config = loadConfig(process.env, version());
-  const db = openDatabase(join(config.DATA_DIR, "maiora.db"));
+  const db = openDatabase(join(config.DATA_DIR, "resume.db"));
   const services = createServices(db, config);
   const app = createApp(services);
   const server = serve({ fetch: app.fetch, port: config.PORT }, (info) => {
     console.log(
-      `maiora ${config.VERSION} listening on :${info.port} (${config.NODE_ENV}), data in ${config.DATA_DIR}`,
+      `resume ${config.VERSION} listening on :${info.port} (${config.NODE_ENV}), data in ${config.DATA_DIR}`,
     );
     if (config.PASSWORD === DEV_PASSWORD)
       console.log(
-        `development sign-in: ${config.USERNAME} / ${DEV_PASSWORD} (set MAIORA_USERNAME and MAIORA_PASSWORD to change)`,
+        `development sign-in: ${config.USERNAME} / ${DEV_PASSWORD} (set RESUME_USERNAME and RESUME_PASSWORD to change)`,
       );
   });
   // Resumes left in the trash past the chosen number of days are deleted for good.
@@ -47,7 +47,7 @@ try {
   setInterval(clearTrash, 60 * 60_000).unref();
   // A heartbeat file beside the database, kept fresh while the server runs. The restore tool
   // (deploy/tools/restore-db.mjs) refuses to replace the database while this file is recent.
-  const heartbeat = join(config.DATA_DIR, ".maiora-live");
+  const heartbeat = join(config.DATA_DIR, ".resume-live");
   const beat = () => {
     try {
       writeFileSync(heartbeat, `${new Date().toISOString()}\n`);

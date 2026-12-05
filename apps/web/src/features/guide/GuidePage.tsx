@@ -495,7 +495,7 @@ export default function GuidePage() {
       <PageHeader
         className="mx-auto w-full max-w-3xl"
         title="Guide"
-        description="How Maiora works, screen by screen. Search it, or pick a section."
+        description="How Resume works, screen by screen. Search it, or pick a section."
       />
       <PageAside>
         <SectionNav

@@ -1,5 +1,5 @@
 /** The form of each item type: which fields the item dialog shows, in order. */
-import type { CustomSectionType } from "@maiora/schema";
+import type { CustomSectionType } from "@resume/schema";
 
 export interface FieldDef {
   key: string;

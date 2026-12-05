@@ -16,7 +16,7 @@ import {
   type UpdateResumeInput,
   type Version,
   type VersionSummary,
-} from "@maiora/schema";
+} from "@resume/schema";
 import { and, desc, eq, lt } from "drizzle-orm";
 import { ZodError } from "zod";
 import type { Db } from "../db/client.js";
@@ -378,7 +378,7 @@ export function createResumesService(db: Db, audit: Audit) {
       for (const r of due) {
         db.delete(resumes).where(eq(resumes.id, r.id)).run();
         audit.record(
-          { type: "user", label: "Maiora" },
+          { type: "user", label: "Resume" },
           "resume.deleted",
           "resume",
           r.id,

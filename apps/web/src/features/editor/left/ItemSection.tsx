@@ -1,5 +1,5 @@
 /** One section of the content pane, built-in or custom: its heading, its items, "Add item". */
-import { emptyItem } from "@maiora/schema";
+import { emptyItem } from "@resume/schema";
 import {
   CopyIcon,
   EyeIcon,

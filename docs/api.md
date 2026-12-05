@@ -1,16 +1,16 @@
 # HTTP API
 
 The web app talks to the server through these routes. Types and input schemas are in
-`packages/schema/src/api.ts` and `resume.ts` (`@maiora/schema`). MCP (docs/mcp.md) runs the same
+`packages/schema/src/api.ts` and `resume.ts` (`@resume/schema`). MCP (docs/mcp.md) runs the same
 services.
 
 ## Conventions
 
 - JSON in, JSON out. Errors: HTTP status 4xx/5xx with `{ "error": ApiError }` (`code`, `message`,
   optional `hint`). 401 `unauthenticated` means the session is gone: show the login page.
-- Auth: a session cookie (`maiora_session`, HttpOnly) set by login. Every `/api` route except
+- Auth: a session cookie (`resume_session`, HttpOnly) set by login. Every `/api` route except
   `POST /api/auth/login` needs it. Send requests with `credentials: "same-origin"`.
-- Changing requests (POST, PUT, PATCH, DELETE) must send the header `X-Requested-With: maiora`.
+- Changing requests (POST, PUT, PATCH, DELETE) must send the header `X-Requested-With: resume`.
 - IDs are prefixed strings: `res_`, `kbe_` (entry), `kbf_` (folder), `ins_`, `shr_`, `tok_`.
 - Times are ISO 8601 strings.
 
@@ -77,7 +77,7 @@ Not under `/api`:
 ## Notes for the editor
 
 - The editor keeps the whole `ResumeData` in memory, renders the preview locally with
-  `renderResumeHtml(data, { mode: "screen" })` from `@maiora/schema` in an iframe (`srcdoc`), and
+  `renderResumeHtml(data, { mode: "screen" })` from `@resume/schema` in an iframe (`srcdoc`), and
   saves with `PUT /api/resumes/:id/data` (debounced). Every save is a new revision; the server
   folds quick successive saves by the user into one history entry.
 - Agents change resumes through MCP while the editor is open: refetch on window focus, and on a

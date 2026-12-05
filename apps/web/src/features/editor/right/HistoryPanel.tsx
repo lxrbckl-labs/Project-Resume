@@ -1,5 +1,5 @@
 /** Version history: every saved revision, who made it, and a way back to it. */
-import { renderResumeHtml, type VersionSummary } from "@maiora/schema";
+import { renderResumeHtml, type VersionSummary } from "@resume/schema";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { BotIcon, HistoryIcon, RotateCcwIcon } from "lucide-react";
 import { useMemo, useState } from "react";

@@ -1,4 +1,4 @@
-import type { Actor, ShareLink, ShareView, ShareViewStats } from "@maiora/schema";
+import type { Actor, ShareLink, ShareView, ShareViewStats } from "@resume/schema";
 import { and, asc, desc, eq, gt } from "drizzle-orm";
 import type { Db } from "../db/client.js";
 import { resumes, shareLinks, shareViews } from "../db/schema.js";

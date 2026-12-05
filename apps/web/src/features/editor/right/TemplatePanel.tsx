@@ -1,5 +1,5 @@
 /** Pick one of the templates. */
-import { TEMPLATES, type Template, templateInfo } from "@maiora/schema";
+import { TEMPLATES, type Template, templateInfo } from "@resume/schema";
 import { CheckIcon, LayoutTemplateIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { sectionDomId, useEditor, useEditorStore } from "../context";

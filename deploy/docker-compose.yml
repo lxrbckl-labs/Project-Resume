@@ -1,11 +1,11 @@
-# Maiora on the Mac mini: the app, and a sidecar that backs its data up to the external drives.
+# Resume on the Mac mini: the app, and a sidecar that backs its data up to the external drives.
 #
 #   docker compose --env-file deploy/.env -f deploy/docker-compose.yml up -d
 #
 # Every setting comes from deploy/.env (copy deploy/.env.example). Never commit deploy/.env.
 #
 # Where the data lives
-#   maiora-data (named volume, inside Docker's VM)  the live SQLite database (maiora.db) and uploads/ (pictures).
+#   resume-data (named volume, inside Docker's VM)  the live SQLite database (resume.db) and uploads/ (pictures).
 #                                                   Not a bind mount on purpose: SQLite's locking and WAL files
 #                                                   are unreliable on Docker Desktop bind mounts. A Docker reset
 #                                                   wipes a named volume, which is what the sidecar is for.
@@ -14,9 +14,9 @@
 #
 # The drive-not-mounted case: both binds use create_host_path: false, so if a directory is missing Docker refuses
 # to create the sidecar (it would otherwise create an empty folder on the internal disk). If the directory exists
-# but is an empty mount point, the sidecar reports a failure, because the .maiora-backup-target marker is absent.
+# but is an empty mount point, the sidecar reports a failure, because the .resume-backup-target marker is absent.
 # The app itself does not depend on the drives: it keeps serving when one is unplugged.
-name: maiora
+name: resume
 
 x-logging: &logging
   driver: json-file
@@ -26,7 +26,7 @@ x-logging: &logging
 
 services:
   app:
-    image: "${APP_IMAGE:-lxrbckl/maiora:main}"
+    image: "${APP_IMAGE:-lxrbckl/resume:main}"
     restart: unless-stopped
     init: true
     stop_grace_period: 30s
@@ -34,14 +34,14 @@ services:
     labels:
       com.centurylinklabs.watchtower.enable: "true"
     environment:
-      MAIORA_USERNAME: "${MAIORA_USERNAME:?set MAIORA_USERNAME in deploy/.env}"
-      MAIORA_PASSWORD: "${MAIORA_PASSWORD:?set MAIORA_PASSWORD in deploy/.env}"
+      RESUME_USERNAME: "${RESUME_USERNAME:?set RESUME_USERNAME in deploy/.env}"
+      RESUME_PASSWORD: "${RESUME_PASSWORD:?set RESUME_PASSWORD in deploy/.env}"
       APP_ORIGIN: "${APP_ORIGIN:?set APP_ORIGIN in deploy/.env, e.g. https://resume.lxrbckl.com}"
     # Loopback only: Caddy (a container on this host) reaches it as host.docker.internal:<port>; nothing else can.
     ports:
       - "127.0.0.1:${HOST_PORT:?set HOST_PORT in deploy/.env to the port reserved for this app}:3000"
     volumes:
-      - maiora-data:/data
+      - resume-data:/data
     security_opt: ["no-new-privileges:true"]
     cap_drop: [ALL]
     mem_limit: "${APP_MEM_LIMIT:-1500m}"
@@ -52,7 +52,7 @@ services:
   # the first drive, a second copy onto the second drive, and the retention ladder. It runs from the app's own
   # image, with no network, and starts only once the app is healthy.
   backup:
-    image: "${APP_IMAGE:-lxrbckl/maiora:main}"
+    image: "${APP_IMAGE:-lxrbckl/resume:main}"
     labels:
       com.centurylinklabs.watchtower.enable: "true"
     depends_on:
@@ -71,7 +71,7 @@ services:
     mem_limit: 256m
     pids_limit: 64
     environment:
-      DB_PATH: /data/maiora.db
+      DB_PATH: /data/resume.db
       UPLOADS_DIR: /data/uploads
       BACKUP_MOUNT: /backup
       BACKUP_COPY_MOUNT: /copy
@@ -83,7 +83,7 @@ services:
       RETAIN_MONTHLY_MONTHS: "${RETAIN_MONTHLY_MONTHS:-24}"
     volumes:
       # The live data: read for the online backup (SQLite needs the -shm file, so not a read-only mount).
-      - maiora-data:/data
+      - resume-data:/data
       - type: bind
         source: "${BACKUP_DIR:?set BACKUP_DIR in deploy/.env to the backup directory on the first drive}"
         target: /backup
@@ -108,4 +108,4 @@ services:
     logging: *logging
 
 volumes:
-  maiora-data:
+  resume-data:

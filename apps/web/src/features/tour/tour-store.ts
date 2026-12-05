@@ -5,7 +5,7 @@
  */
 import { useSyncExternalStore } from "react";
 
-const KEY = "maiora-tour-seen";
+const KEY = "resume-tour-seen";
 
 export interface TourState {
   active: boolean;

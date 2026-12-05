@@ -1,5 +1,5 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
-import type { Actor, AgentToken } from "@maiora/schema";
+import type { Actor, AgentToken } from "@resume/schema";
 import { desc, eq, lt } from "drizzle-orm";
 import type { Config } from "../config.js";
 import type { Db } from "../db/client.js";

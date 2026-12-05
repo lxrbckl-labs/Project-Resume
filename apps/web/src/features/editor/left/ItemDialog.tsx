@@ -1,5 +1,5 @@
 /** The dialog that adds or edits one item of a section. It works on a copy until "Save". */
-import type { CustomSectionType } from "@maiora/schema";
+import type { CustomSectionType } from "@resume/schema";
 import { PlusIcon, Trash2Icon } from "lucide-react";
 import { type FormEvent, useId, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";

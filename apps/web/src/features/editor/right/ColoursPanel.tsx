@@ -1,5 +1,5 @@
 /** Accent, text and page colours. Values are stored as `rgba(r, g, b, a)` strings. */
-import type { Metadata } from "@maiora/schema";
+import type { Metadata } from "@resume/schema";
 import { CheckIcon, PaletteIcon } from "lucide-react";
 import { useEffect, useId, useState } from "react";
 import { Input } from "@/components/ui/input";

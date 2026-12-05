@@ -7,7 +7,7 @@ export interface Preferences {
 }
 
 const DEFAULTS: Preferences = { showViewsTimeline: true };
-const KEY = "maiora-preferences";
+const KEY = "resume-preferences";
 const listeners = new Set<() => void>();
 
 function read(): Preferences {

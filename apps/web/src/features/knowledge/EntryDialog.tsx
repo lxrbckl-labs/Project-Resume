@@ -1,4 +1,4 @@
-import { KB_KINDS, type KbEntry, type KbKind } from "@maiora/schema";
+import { KB_KINDS, type KbEntry, type KbKind } from "@resume/schema";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Trash2 } from "lucide-react";
 import { type FormEvent, useEffect, useId, useState } from "react";

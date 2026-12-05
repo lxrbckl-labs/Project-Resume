@@ -1,4 +1,4 @@
-import { type AppSettings, type AppSettingsInput, TRASH_DAYS_DEFAULT } from "@maiora/schema";
+import { type AppSettings, type AppSettingsInput, TRASH_DAYS_DEFAULT } from "@resume/schema";
 import { eq } from "drizzle-orm";
 import type { Db } from "../db/client.js";
 import { meta } from "../db/schema.js";

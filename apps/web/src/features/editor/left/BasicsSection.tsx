@@ -1,5 +1,5 @@
 /** Name, headline and contact lines. */
-import type { Basics } from "@maiora/schema";
+import type { Basics } from "@resume/schema";
 import {
   GlobeIcon,
   LinkIcon,

@@ -1,7 +1,7 @@
 import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { AppSettings, Resume, ShareLink, ShareViewStats } from "@maiora/schema";
+import type { AppSettings, Resume, ShareLink, ShareViewStats } from "@resume/schema";
 import { beforeEach, describe, expect, it } from "vitest";
 import { loadConfig } from "../src/config.js";
 import { openDatabase } from "../src/db/client.js";
@@ -14,7 +14,7 @@ const CHROME =
 
 function setup() {
   const config = loadConfig(
-    { NODE_ENV: "test", DATA_DIR: mkdtempSync(join(tmpdir(), "maiora-")) },
+    { NODE_ENV: "test", DATA_DIR: mkdtempSync(join(tmpdir(), "resume-")) },
     "9.9.9",
   );
   const services = createServices(openDatabase(":memory:"), config);
@@ -30,14 +30,14 @@ function setup() {
       method,
       headers: {
         ...(cookie ? { Cookie: cookie } : {}),
-        ...(method === "GET" ? {} : { "X-Requested-With": "maiora" }),
+        ...(method === "GET" ? {} : { "X-Requested-With": "resume" }),
         ...(body !== undefined ? { "Content-Type": "application/json" } : {}),
         ...headers,
       },
       body: body === undefined ? undefined : JSON.stringify(body),
     });
     const set = response.headers.get("set-cookie");
-    if (set?.startsWith("maiora_session=")) cookie = set.split(";")[0] ?? "";
+    if (set?.startsWith("resume_session=")) cookie = set.split(";")[0] ?? "";
     return response;
   };
   const json = async <T>(method: string, path: string, body?: unknown): Promise<T> => {
@@ -46,7 +46,7 @@ function setup() {
       throw new Error(`${method} ${path}: ${response.status} ${await response.text()}`);
     return (await response.json()) as T;
   };
-  const login = () => json("POST", "/api/auth/login", { username: "admin", password: "maiora" });
+  const login = () => json("POST", "/api/auth/login", { username: "admin", password: "resume" });
   let id = 0;
   const mcp = async (secret: string, name: string, args: unknown) => {
     const response = await app.request("http://localhost/mcp", {
@@ -100,9 +100,9 @@ describe("sign-in", () => {
   });
 
   it("requires real credentials in production", () => {
-    expect(() => loadConfig({ NODE_ENV: "production" })).toThrow(/MAIORA_USERNAME/);
+    expect(() => loadConfig({ NODE_ENV: "production" })).toThrow(/RESUME_USERNAME/);
     expect(() =>
-      loadConfig({ NODE_ENV: "production", MAIORA_USERNAME: "a", MAIORA_PASSWORD: "maiora" }),
+      loadConfig({ NODE_ENV: "production", RESUME_USERNAME: "a", RESUME_PASSWORD: "resume" }),
     ).toThrow();
   });
 });

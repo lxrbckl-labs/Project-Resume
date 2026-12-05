@@ -2,7 +2,7 @@
  * Public links to this resume, with how often each was opened, and private notes on who it went
  * to.
  */
-import type { ShareLink } from "@maiora/schema";
+import type { ShareLink } from "@resume/schema";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   BanIcon,

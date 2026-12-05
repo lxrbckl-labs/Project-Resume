@@ -1,5 +1,5 @@
 /** Helpers over the knowledge base tree: folder paths, children, and what was picked for upload. */
-import type { KbFolder, KbKind } from "@maiora/schema";
+import type { KbFolder, KbKind } from "@resume/schema";
 
 export const KIND_LABELS: Record<KbKind, string> = {
   experience: "Experience",

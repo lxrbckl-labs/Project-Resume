@@ -2,7 +2,7 @@
  * The resume editor: content on the left, the live preview in the middle, design and tools on
  * the right. On a narrow screen the three panes become tabs.
  */
-import type { Resume } from "@maiora/schema";
+import type { Resume } from "@resume/schema";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   ArchiveRestoreIcon,

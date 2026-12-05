@@ -1,4 +1,4 @@
-import type { Actor, AuditEntry } from "@maiora/schema";
+import type { Actor, AuditEntry } from "@resume/schema";
 import { and, desc, eq, lt } from "drizzle-orm";
 import type { Db } from "../db/client.js";
 import { auditLog } from "../db/schema.js";

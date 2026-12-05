@@ -14,7 +14,7 @@ session doing the work.
 
 `resume.lxrbckl.com` is live today and serves **Reactive Resume** (container
 `resume_lxrbckl-app-1`, image `lxrbckl/reactive-resume:main`, from Project-Harah's
-`deploy-check/targets.json`, measured 2026-08-17). Maiora takes over that address. Reactive Resume
+`deploy-check/targets.json`, measured 2026-08-17). This app takes over that address. Reactive Resume
 is stopped, not removed, and its volumes are left alone, so going back is a Caddy edit and a
 `docker start`.
 
@@ -22,10 +22,10 @@ is stopped, not removed, and its volumes are left alone, so going back is a Cadd
 
 **Status:** open.
 
-1. The repository is pushed to `lxrbckl-labs/Project-Maiora` (`main`).
+1. The repository is pushed to `lxrbckl-labs/Project-Resume` (`main`).
 2. A build has run: a commit whose message starts with `publish`, or the workflow's "Run workflow"
    button. Alex's word, per run.
-3. Check it: `docker pull lxrbckl/maiora:main` on the mini succeeds and the image is `linux/arm64`.
+3. Check it: `docker pull lxrbckl/resume:main` on the mini succeeds and the image is `linux/arm64`.
    If the workflow failed at "Log in to DockerHub", the `DOCKERHUB_USERNAME` / `DOCKERHUB_TOKEN`
    organisation secrets are not shared with this repository: Alex adds the repository to them.
 
@@ -35,7 +35,7 @@ is stopped, not removed, and its volumes are left alone, so going back is a Cadd
 
 1. Reserve a free host port for the app (check `docker ps` and `lsof -iTCP -sTCP:LISTEN`). Record
    it here: **port ____**.
-2. `cp ~/caddyfile ~/caddyfile.bak-maiora-$(date +%F)`.
+2. `cp ~/caddyfile ~/caddyfile.bak-resume-$(date +%F)`.
 3. In the existing `resume.lxrbckl.com` block, keep the house snippets as they are and change only
    what is below. Do not touch any other block. Caddy is a container, so the upstream is
    `host.docker.internal`, not `127.0.0.1`.
@@ -47,9 +47,9 @@ is stopped, not removed, and its volumes are left alone, so going back is a Cadd
 
    	# Brute-force protection: cap sign-in attempts per client IP.
    	# /api/auth/login is the endpoint the sign-in form POSTs to.
-   	@maiora_auth path /api/auth/login
-   	rate_limit @maiora_auth {
-   		zone maiora_auth {
+   	@resume_auth path /api/auth/login
+   	rate_limit @resume_auth {
+   		zone resume_auth {
    			key {remote_host}
    			events 8
    			window 1m
@@ -61,7 +61,7 @@ is stopped, not removed, and its volumes are left alone, so going back is a Cadd
    ```
 
    If the old block carried anything specific to Reactive Resume (extra paths, headers, a body
-   limit), leave it out. Uploads to Maiora are small (pictures up to 5 MB, knowledge base files).
+   limit), leave it out. Uploads to Resume are small (pictures up to 5 MB, knowledge base files).
 4. Run `tools/caddy-ensure-logging.py --caddyfile ~/caddyfile --fix`, validate against the custom
    image, then apply (Project-Harah `skill/WORKFLOWS.md`, "Change the Caddy config"). Apply only
    together with Task 3, so the address never points at a port nothing listens on.
@@ -73,18 +73,18 @@ is stopped, not removed, and its volumes are left alone, so going back is a Cadd
 
 **Status:** open.
 
-1. Checkout: `gh repo clone lxrbckl-labs/Project-Maiora ~/lxrbckl-dev/Project-Maiora` (not under
+1. Checkout: `gh repo clone lxrbckl-labs/Project-Resume ~/lxrbckl-dev/Project-Resume` (not under
    `~/Documents`, `~/Desktop` or `~/Downloads`).
 2. Backup targets, one on each drive, each with its marker. Stop and report if a drive is not
    mounted.
 
    ```sh
-   mkdir -p /Volumes/NVME1/maiora-backups /Volumes/NVME2/maiora-backups
-   touch /Volumes/NVME1/maiora-backups/.maiora-backup-target /Volumes/NVME2/maiora-backups/.maiora-backup-target
+   mkdir -p /Volumes/NVME1/resume-backups /Volumes/NVME2/resume-backups
+   touch /Volumes/NVME1/resume-backups/.resume-backup-target /Volumes/NVME2/resume-backups/.resume-backup-target
    ```
 
 3. `cp deploy/.env.example deploy/.env && chmod 600 deploy/.env`, then fill in:
-   `MAIORA_USERNAME` (Alex chooses; `alex` unless he says otherwise), `MAIORA_PASSWORD` (generate
+   `RESUME_USERNAME` (Alex chooses; `alex` unless he says otherwise), `RESUME_PASSWORD` (generate
    one, 20+ characters, no spaces, quotes or `$`), `HOST_PORT` (Task 1), and leave
    `APP_ORIGIN=https://resume.lxrbckl.com`. Show the password only in the mini session's own
    transcript, where Alex reads it; never in a message to another session, a commit or a log.
@@ -92,14 +92,14 @@ is stopped, not removed, and its volumes are left alone, so going back is a Cadd
 5. Checks, in this order:
    - `docker compose … ps`: `app` healthy, then `backup` healthy.
    - `curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:<port>/healthz` answers 200.
-   - `docker compose … logs --tail 5 backup` shows `snapshot maiora-….db (… integrity ok) second copy: ok`.
-   - The same snapshot file exists in `/Volumes/NVME1/maiora-backups/db` and
-     `/Volumes/NVME2/maiora-backups/db`.
+   - `docker compose … logs --tail 5 backup` shows `snapshot resume-….db (… integrity ok) second copy: ok`.
+   - The same snapshot file exists in `/Volumes/NVME1/resume-backups/db` and
+     `/Volumes/NVME2/resume-backups/db`.
 6. After Task 1 and Task 3 are applied, from a machine other than the mini (the mini cannot reach
-   its own public names reliably): `https://resume.lxrbckl.com` shows the Maiora sign-in page, Alex
+   its own public names reliably): `https://resume.lxrbckl.com` shows the Resume sign-in page, Alex
    can sign in, and a PDF downloads.
 
-Nothing is imported: Maiora starts empty. `pnpm seed` and `pnpm seed:views` are for development
+Nothing is imported: Resume starts empty. `pnpm seed` and `pnpm seed:views` are for development
 only; do not run them against this install.
 
 ## Task 3: the cutover
@@ -107,7 +107,7 @@ only; do not run them against this install.
 **Status:** open. Needs Alex's explicit word: it takes Reactive Resume offline.
 
 1. Tell Alex what is about to happen and why, then on his word:
-2. Apply the Caddy change from Task 1 (the address now points at Maiora).
+2. Apply the Caddy change from Task 1 (the address now points at Resume).
 3. `docker stop resume_lxrbckl-app-1` and any containers that exist only for it (its database or
    storage sidecars; read its compose file first, and leave anything shared with another stack
    running). **Stop only.** Do not remove the containers, the image or the volumes.
@@ -118,10 +118,10 @@ only; do not run them against this install.
 
 **Status:** open. A pull request to `lxrbckl-labs/Project-Harah`, like every doctrine change.
 
-- `skill/deploy-check/targets.json`: add `lxrbckl-labs/Project-Maiora` (image `lxrbckl/maiora:main`,
-  containers `maiora-app-1` and `maiora-backup-1`, url `https://resume.lxrbckl.com`), with checks
+- `skill/deploy-check/targets.json`: add `lxrbckl-labs/Project-Resume` (image `lxrbckl/resume:main`,
+  containers `resume-app-1` and `resume-backup-1`, url `https://resume.lxrbckl.com`), with checks
   for `/healthz` (200) and `/` (200, contains `<div id="root">`). Change the `reactive-resume`
-  entry: no urls, note that it was stopped on this date and replaced by Maiora.
+  entry: no urls, note that it was stopped on this date and replaced by Resume.
 - `skill/caddy/login-limits.sh`: add `resume.lxrbckl.com` with login endpoint `/api/auth/login`.
 
 ## Report back to Alex

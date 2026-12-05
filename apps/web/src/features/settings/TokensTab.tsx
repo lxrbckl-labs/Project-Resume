@@ -1,4 +1,4 @@
-import type { AgentToken } from "@maiora/schema";
+import type { AgentToken } from "@resume/schema";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Check, Copy, KeyRound, Plus, ShieldAlert } from "lucide-react";
 import { type FormEvent, useEffect, useId, useState } from "react";
@@ -95,7 +95,7 @@ function CreateTokenDialog({
 
   const origin = window.location.origin;
   const command = made
-    ? `claude mcp add --transport http maiora ${origin}/mcp --header "Authorization: Bearer ${made.secret}"`
+    ? `claude mcp add --transport http resume ${origin}/mcp --header "Authorization: Bearer ${made.secret}"`
     : "";
 
   return (

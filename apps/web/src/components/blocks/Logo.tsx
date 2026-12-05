@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 
 /**
- * The Maiora mark: a five-petal bloom cut out of a paper tile. The picture (public/logo.png) has
+ * The Resume mark: a five-petal bloom cut out of a paper tile. The picture (public/logo.png) has
  * its own rounded corners and see-through petals, so it sits straight on whatever is behind it.
  * The same artwork is the favicon.
  */

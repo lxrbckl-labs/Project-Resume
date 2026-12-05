@@ -7,7 +7,7 @@ import {
   type ResumeData,
   SECTION_TYPES,
   type SectionType,
-} from "@maiora/schema";
+} from "@resume/schema";
 
 /** An item of any section type, handled generically by the list rows and the item dialog. */
 export interface LooseItem {

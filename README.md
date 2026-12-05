@@ -1,4 +1,4 @@
-# Maiora
+# Resume
 
 A self-hosted resume builder for one person, built to be operated by AI agents as much as by hand.
 It keeps a knowledge base of your career, builds resumes from it, tailors them to job postings, and
@@ -14,7 +14,7 @@ pnpm install
 pnpm dev
 ```
 
-- Web app: http://localhost:5400 (sign in with `admin` / `maiora`, the development account)
+- Web app: http://localhost:5400 (sign in with `admin` / `resume`, the development account)
 - Server: http://localhost:3400 (API, MCP at `/mcp`, agent guide at `/agents.txt`)
 - Data: `./data` (SQLite database and uploaded pictures)
 

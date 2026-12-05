@@ -1,6 +1,6 @@
 # Deploy
 
-Maiora runs on the Mac mini as one Docker image behind Caddy, at <https://resume.lxrbckl.com>. The
+Resume runs on the Mac mini as one Docker image behind Caddy, at <https://resume.lxrbckl.com>. The
 image is built by GitHub Actions and pushed to Docker Hub; Watchtower on the mini pulls it. The work
 that has to happen on the mini is written out step by step in [mini-handoff.md](mini-handoff.md).
 
@@ -10,14 +10,14 @@ that has to happen on the mini is written out step by step in [mini-handoff.md](
 the operations tools in `/app/tools`. Build from the repository root:
 
 ```sh
-docker build -f deploy/Dockerfile -t maiora .
+docker build -f deploy/Dockerfile -t resume .
 ```
 
 | Variable | | |
 |---|---|---|
-| `MAIORA_USERNAME`, `MAIORA_PASSWORD` | required | The one account. The server refuses to start without them, with a password under 12 characters, or with the development password. |
+| `RESUME_USERNAME`, `RESUME_PASSWORD` | required | The one account. The server refuses to start without them, with a password under 12 characters, or with the development password. |
 | `APP_ORIGIN` | required by the compose file | The public address, used in share links and the agent guide. |
-| `DATA_DIR` | `/data` | The SQLite database (`maiora.db`) and `uploads/` (pictures). The one thing to back up. |
+| `DATA_DIR` | `/data` | The SQLite database (`resume.db`) and `uploads/` (pictures). The one thing to back up. |
 | `PORT` | `3000` | |
 | `CHROMIUM_PATH` | `/usr/bin/chromium` | |
 
@@ -27,7 +27,7 @@ docker build -f deploy/Dockerfile -t maiora .
 
 | Service | What it is |
 |---|---|
-| `app` | The server. Published on `127.0.0.1:${HOST_PORT}` only; Caddy (a container on the mini) reaches it as `host.docker.internal:${HOST_PORT}`. Its data is in the named volume `maiora-data`. |
+| `app` | The server. Published on `127.0.0.1:${HOST_PORT}` only; Caddy (a container on the mini) reaches it as `host.docker.internal:${HOST_PORT}`. Its data is in the named volume `resume-data`. |
 | `backup` | The backup sidecar (below). No network, read-only root, starts once `app` is healthy. |
 
 Settings come from `deploy/.env` (copy `deploy/.env.example`, mode 600, never committed).
@@ -45,7 +45,7 @@ Docker reset or a `docker volume prune` erases it. That is what the sidecar cove
 
 `.github/workflows/dockerhub-build-push.yml` calls the shared `lxrbckl-labs/.github` workflow. It
 builds and pushes **only when the head commit message starts with `publish`**; every other push is
-skipped. The image is tagged `lxrbckl/maiora:main` (and by commit SHA). Watchtower on the mini
+skipped. The image is tagged `lxrbckl/resume:main` (and by commit SHA). Watchtower on the mini
 replaces both containers when `:main` changes (they carry its label).
 
 Publishing is Alex's call, each time: a commit named `publish`, or the workflow's "Run workflow"
@@ -80,8 +80,8 @@ grant. A container reaches them through Docker's own file sharing and needs none
 
 | Setting | Default | |
 |---|---|---|
-| `BACKUP_DIR` | `/Volumes/NVME1/maiora-backups` | First drive. |
-| `BACKUP_COPY_DIR` | `/Volumes/NVME2/maiora-backups` | Second drive. |
+| `BACKUP_DIR` | `/Volumes/NVME1/resume-backups` | First drive. |
+| `BACKUP_COPY_DIR` | `/Volumes/NVME2/resume-backups` | Second drive. |
 | `BACKUP_INTERVAL_SECONDS` | `86400` | |
 | `RETAIN_ALL_HOURS` | `2` | Every snapshot younger than this. |
 | `RETAIN_HOURLY_HOURS` | `48` | One per hour. |
@@ -92,7 +92,7 @@ grant. A container reaches them through Docker's own file sharing and needs none
 The newest three snapshots are never removed. A snapshot is about the size of the database (well
 under a megabyte for one person's resumes), so the whole ladder is small.
 
-**The marker.** Each backup directory must hold an empty file named `.maiora-backup-target`. It
+**The marker.** Each backup directory must hold an empty file named `.resume-backup-target`. It
 tells a mounted drive from an empty mount point: without it the sidecar reports a failure and
 writes nothing there. Both mounts use `create_host_path: false`, so a missing directory stops the
 sidecar from being created instead of quietly filling the internal disk.
@@ -105,21 +105,21 @@ There is no off-site copy.
 ```sh
 docker compose --env-file deploy/.env -f deploy/docker-compose.yml ps backup      # healthy?
 docker compose --env-file deploy/.env -f deploy/docker-compose.yml logs --tail 5 backup
-cat /Volumes/NVME1/maiora-backups/status/last-snapshot.json
+cat /Volumes/NVME1/resume-backups/status/last-snapshot.json
 ```
 
 ### Restore
 
 Stop the app, restore, start the app. The tool refuses while the app is running (the server keeps
 a heartbeat file beside the database), checks the snapshot against its manifest and with
-`integrity_check`, and **moves the current database aside** (`maiora.db.before-restore-<time>` in
+`integrity_check`, and **moves the current database aside** (`resume.db.before-restore-<time>` in
 the volume) instead of deleting it.
 
 ```sh
 C="docker compose --env-file deploy/.env -f deploy/docker-compose.yml"
-ls /Volumes/NVME1/maiora-backups/db            # pick a snapshot
+ls /Volumes/NVME1/resume-backups/db            # pick a snapshot
 $C stop app
-$C run --rm --no-deps --entrypoint node backup /app/tools/restore-db.mjs --from /backup/db/maiora-<time>.db
+$C run --rm --no-deps --entrypoint node backup /app/tools/restore-db.mjs --from /backup/db/resume-<time>.db
 $C start app
 ```
 

@@ -1,4 +1,4 @@
-import { renderResumeHtml, type Template, templateInfo } from "@maiora/schema";
+import { renderResumeHtml, type Template, templateInfo } from "@resume/schema";
 import { useQuery } from "@tanstack/react-query";
 import { FileText } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";

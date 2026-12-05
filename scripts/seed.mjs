@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Fills an empty Maiora with sample content for trying the app: a knowledge base, build
+ * Fills an empty Resume with sample content for trying the app: a knowledge base, build
  * instructions, agent tokens, five resumes (two of them tailored by agents over MCP, so they show up
  * in the activity log) and share links with a few views.
  *
@@ -9,18 +9,18 @@
  *   pnpm dev          (in another terminal)
  *   pnpm seed
  *
- * It refuses to run when the app already holds resumes. Environment: MAIORA_URL (default
- * http://localhost:3400), MAIORA_USERNAME and MAIORA_PASSWORD (default: the development pair).
+ * It refuses to run when the app already holds resumes. Environment: RESUME_URL (default
+ * http://localhost:3400), RESUME_USERNAME and RESUME_PASSWORD (default: the development pair).
  */
 
-const BASE = (process.env.MAIORA_URL ?? "http://localhost:3400").replace(/\/$/, "");
-const USERNAME = process.env.MAIORA_USERNAME ?? "admin";
-const PASSWORD = process.env.MAIORA_PASSWORD ?? "maiora";
+const BASE = (process.env.RESUME_URL ?? "http://localhost:3400").replace(/\/$/, "");
+const USERNAME = process.env.RESUME_USERNAME ?? "admin";
+const PASSWORD = process.env.RESUME_PASSWORD ?? "resume";
 
 let cookie = "";
 
 async function api(method, path, body) {
-  const headers = { "X-Requested-With": "maiora" };
+  const headers = { "X-Requested-With": "resume" };
   if (cookie) headers.Cookie = cookie;
   if (body !== undefined) headers["Content-Type"] = "application/json";
   const res = await fetch(`${BASE}${path}`, {
@@ -282,7 +282,7 @@ async function main() {
   const trashed = await api("GET", "/api/resumes?filter=trashed");
   if (existing.resumes.length + trashed.resumes.length > 0) {
     console.error(
-      `This Maiora already holds ${existing.resumes.length + trashed.resumes.length} resume(s). The seed only fills an empty one.\nFor a fresh start: stop the server, move the data/ folder away, start it again.`,
+      `This install already holds ${existing.resumes.length + trashed.resumes.length} resume(s). The seed only fills an empty one.\nFor a fresh start: stop the server, move the data/ folder away, start it again.`,
     );
     process.exit(1);
   }

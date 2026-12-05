@@ -14,7 +14,7 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 
-const KEY = "maiora-aside-open";
+const KEY = "resume-aside-open";
 
 interface PageAsideState {
   /** The panel's element, once it is in the document. */

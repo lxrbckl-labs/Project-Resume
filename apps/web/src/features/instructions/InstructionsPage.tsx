@@ -1,4 +1,4 @@
-import type { Instruction } from "@maiora/schema";
+import type { Instruction } from "@resume/schema";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { FileText, Globe, ListChecks, MoreHorizontal, Pencil, Plus, Trash2 } from "lucide-react";
 import { type FormEvent, useEffect, useId, useState } from "react";

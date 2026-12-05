@@ -1,4 +1,4 @@
-import type { KbEntry, KbEntrySummary, KbFolder, KbUploadResult } from "@maiora/schema";
+import type { KbEntry, KbEntrySummary, KbFolder, KbUploadResult } from "@resume/schema";
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   BookOpenText,

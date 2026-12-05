@@ -1,5 +1,5 @@
 /** The summary: one rich text block with a section heading. */
-import { defaultSectionTitles } from "@maiora/schema";
+import { defaultSectionTitles } from "@resume/schema";
 import { sectionDomId, useEditor, useEditorStore } from "../context";
 import { RichText } from "../rich-text/RichText";
 import { SECTION_ICONS } from "../section-icons";

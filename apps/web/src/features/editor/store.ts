@@ -2,7 +2,7 @@
  * The editor's working state: the resume document being edited, what the server last told us
  * about it, and the save queue. One store per open resume; React reads it through `useEditor`.
  */
-import type { Resume, ResumeData } from "@maiora/schema";
+import type { Resume, ResumeData } from "@resume/schema";
 import { ApiFailure, api } from "@/lib/api";
 
 export type SaveStatus = "idle" | "saving" | "saved" | "error";

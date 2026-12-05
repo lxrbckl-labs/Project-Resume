@@ -22,7 +22,7 @@ import {
   saveResumeDataInput,
   shareLinkInput,
   updateResumeInput,
-} from "@maiora/schema";
+} from "@resume/schema";
 import { type Context, Hono } from "hono";
 import { deleteCookie, getCookie, setCookie } from "hono/cookie";
 import type { z } from "zod";
@@ -36,7 +36,7 @@ import { resolveJobPosting } from "../services/job-posting.js";
 
 const require = createRequire(import.meta.url);
 
-const COOKIE = "maiora_session";
+const COOKIE = "resume_session";
 const USER: Actor = { type: "user", label: "You" };
 
 const MIME: Record<string, string> = {
@@ -164,7 +164,7 @@ export function createApp(services: Services): Hono {
         referrer: c.req.header("referer"),
       });
     const title = resume.data.basics.name || "Resume";
-    const bar = `<style>.maiora-bar{position:fixed;right:16px;bottom:16px;font:500 13px/1 system-ui,sans-serif}.maiora-bar a{display:inline-block;padding:10px 14px;border-radius:999px;background:#171717;color:#fff;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,.2)}@media print{.maiora-bar{display:none}}</style><div class="maiora-bar"><a href="/r/${link.token}/pdf">Download PDF</a></div>`;
+    const bar = `<style>.resume-bar{position:fixed;right:16px;bottom:16px;font:500 13px/1 system-ui,sans-serif}.resume-bar a{display:inline-block;padding:10px 14px;border-radius:999px;background:#171717;color:#fff;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,.2)}@media print{.resume-bar{display:none}}</style><div class="resume-bar"><a href="/r/${link.token}/pdf">Download PDF</a></div>`;
     const html = renderResumeHtml(resume.data, { mode: "screen", title })
       .replace(/<head([^>]*)>/i, '<head$1><meta name="robots" content="noindex, nofollow">')
       .replace(/<\/body>/i, `${bar}</body>`);
@@ -200,7 +200,7 @@ export function createApp(services: Services): Hono {
     return c.body(readFileSync(path));
   });
 
-  // Resume fonts: static files from the @fontsource packages (see fontFaceCss in @maiora/schema).
+  // Resume fonts: static files from the @fontsource packages (see fontFaceCss in @resume/schema).
   app.get("/fonts/:family/:file", (c) => {
     const family = c.req.param("family");
     const file = c.req.param("file");
@@ -228,10 +228,10 @@ export function createApp(services: Services): Hono {
     // A changing request must carry this header, which another site's page cannot add.
     if (
       !["GET", "HEAD", "OPTIONS"].includes(c.req.method) &&
-      c.req.header("x-requested-with") !== "maiora"
+      c.req.header("x-requested-with") !== "resume"
     )
       throw new AppError("forbidden", "This request did not come from the app.", {
-        hint: 'Send the header "X-Requested-With: maiora".',
+        hint: 'Send the header "X-Requested-With: resume".',
       });
     await next();
   });

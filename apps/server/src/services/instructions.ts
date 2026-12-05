@@ -4,7 +4,7 @@ import {
   type InstructionInput,
   type InstructionPatch,
   instructionInput,
-} from "@maiora/schema";
+} from "@resume/schema";
 import { asc, eq } from "drizzle-orm";
 import type { Db } from "../db/client.js";
 import { instructions, resumes } from "../db/schema.js";

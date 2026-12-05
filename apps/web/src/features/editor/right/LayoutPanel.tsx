@@ -13,7 +13,7 @@ import {
 } from "@dnd-kit/core";
 import { SortableContext, useSortable, verticalListSortingStrategy } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import { type LayoutPage, type ResumeData, templateInfo } from "@maiora/schema";
+import { type LayoutPage, type ResumeData, templateInfo } from "@resume/schema";
 import { Columns2Icon, GripVerticalIcon, PlusIcon, Trash2Icon } from "lucide-react";
 import { useId, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";

@@ -64,7 +64,7 @@ export default function LoginPage() {
         <div className="w-full max-w-sm">
           <div className="mb-8 flex items-center gap-2.5">
             <LogoMark className="size-9" />
-            <span className="font-heading text-xl font-semibold tracking-tight">Maiora</span>
+            <span className="font-heading text-xl font-semibold tracking-tight">Resume</span>
           </div>
           <h1 className="font-heading text-2xl font-semibold tracking-tight">Sign in</h1>
           <p className="mt-1 mb-6 text-sm text-muted-foreground">
@@ -132,7 +132,7 @@ export default function LoginPage() {
             </FieldGroup>
           </form>
           <p className="mt-8 text-xs text-muted-foreground">
-            Maiora v{__APP_VERSION__} · self-hosted, single user
+            Resume v{__APP_VERSION__} · self-hosted, single user
           </p>
         </div>
       </main>

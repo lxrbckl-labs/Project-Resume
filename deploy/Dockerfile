@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-# Build from the repository root:  docker build -f deploy/Dockerfile -t maiora .
+# Build from the repository root:  docker build -f deploy/Dockerfile -t resume .
 # One image: the server, the built web app, and Chromium for PDF export.
 
 FROM node:25-slim AS build
@@ -15,7 +15,7 @@ COPY . .
 RUN pnpm install --frozen-lockfile
 RUN pnpm build
 # Self-contained server directory: dist + production dependencies only.
-RUN pnpm --filter @maiora/server --prod --legacy deploy /out
+RUN pnpm --filter @resume/server --prod --legacy deploy /out
 # tsc does not copy the SQL migrations; the server build does. Fail the image if they are missing.
 RUN ls /out/dist/db/migrations/0001_init.sql /repo/apps/web/dist/index.html
 # The version shown in the app comes from the root package.json.
@@ -43,5 +43,5 @@ EXPOSE 3000
 VOLUME /data
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
   CMD node -e "fetch('http://127.0.0.1:'+process.env.PORT+'/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
-# MAIORA_USERNAME and MAIORA_PASSWORD are required: the server refuses to start without them.
+# RESUME_USERNAME and RESUME_PASSWORD are required: the server refuses to start without them.
 CMD ["node", "dist/index.js"]

@@ -1,4 +1,4 @@
-import type { KbFolder } from "@maiora/schema";
+import type { KbFolder } from "@resume/schema";
 import {
   ChevronRight,
   FilePlus2,
