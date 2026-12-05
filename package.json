@@ -1,0 +1,32 @@
+{
+  "name": "project-maiora",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.30.2",
+  "engines": {
+    "node": ">=25",
+    "pnpm": ">=10"
+  },
+  "scripts": {
+    "build": "pnpm -r build",
+    "build:schema": "pnpm --filter @maiora/schema build",
+    "dev": "pnpm build:schema && pnpm -r --parallel dev",
+    "test": "pnpm build:schema && pnpm -r test",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "typecheck": "pnpm build:schema && pnpm -r typecheck",
+    "seed": "node scripts/seed.mjs",
+    "seed:views": "node scripts/seed-views.mjs",
+    "brand-icons": "node scripts/brand-icons.mjs && biome check --write packages/schema/src/render/brand-icons.ts",
+    "gate": "pnpm lint && pnpm typecheck && pnpm test && pnpm build"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.8",
+    "@fortawesome/free-brands-svg-icons": "7.3.1",
+    "@types/node": "^25.0.0",
+    "simple-icons": "16.39.0",
+    "typescript": "7.0.2",
+    "vitest": "5.1.0"
+  }
+}
