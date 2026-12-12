@@ -6,7 +6,7 @@ update it here when done. Read `docs/deploy.md` first. House rules that apply th
 image or volume; back up and validate `~/caddyfile` before applying it; no secrets in any message
 or commit.
 
-**The go.** Not given yet. Alex decides each of these separately: the first push, the `publish`
+**The go.** Given: the deploy and the cutover ran on 2026-12-05 on Alex's word relayed to and then typed in the mini session. Alex decides each of these separately: the first push, the `publish`
 build, and the deploy with the cutover in Task 3. Do nothing below until he has said so in the
 session doing the work.
 
@@ -20,7 +20,7 @@ is stopped, not removed, and its volumes are left alone, so going back is a Cadd
 
 ## Task 0: the image exists
 
-**Status:** open.
+**Status:** done 2026-12-05. `lxrbckl/resume:main` pulled on the mini, linux/arm64, built 11:11 CST from 88523b3.
 
 1. The repository is pushed to `lxrbckl-labs/Project-Resume` (`main`).
 2. A build has run: a commit whose message starts with `publish`, or the workflow's "Run workflow"
@@ -31,7 +31,7 @@ is stopped, not removed, and its volumes are left alone, so going back is a Cadd
 
 ## Task 1: Caddy
 
-**Status:** open.
+**Status:** done 2026-12-05. **Port 8190.** Backup `~/caddyfile.bak-resume-2026-12-05`. Caddy runs natively on the mini since 2026-11-28 (not a container), so the upstream is `reverse_proxy 127.0.0.1:8190` and the apply is `~/.caddy/bin/caddy reload --config ~/caddyfile --adapter caddyfile`; the block is otherwise as written below plus the old block's `encode gzip`. Validated natively, applied with Task 3. Rate limit proved: nine wrong sign-ins inside a minute, the ninth answered 429 (the first eight 403 from the app). Every other hosted site answered afterwards.
 
 1. Reserve a free host port for the app (check `docker ps` and `lsof -iTCP -sTCP:LISTEN`). Record
    it here: **port ____**.
@@ -71,7 +71,7 @@ is stopped, not removed, and its volumes are left alone, so going back is a Cadd
 
 ## Task 2: the stack
 
-**Status:** open.
+**Status:** done 2026-12-05. Checkout `~/lxrbckl-dev/Project-Resume`. Markers on both drives. `deploy/.env` mode 600, `RESUME_USERNAME=alex`, `HOST_PORT=8190`. `app` healthy, `backup` healthy; `/healthz` 200 on 8190; first snapshot `resume-20261205T171258Z.db` (126976 bytes, integrity ok, second copy ok), same sha256 on NVME1 and NVME2.
 
 1. Checkout: `gh repo clone lxrbckl-labs/Project-Resume ~/lxrbckl-dev/Project-Resume` (not under
    `~/Documents`, `~/Desktop` or `~/Downloads`).
@@ -104,7 +104,7 @@ only; do not run them against this install.
 
 ## Task 3: the cutover
 
-**Status:** open. Needs Alex's explicit word: it takes Reactive Resume offline.
+**Status:** done 2026-12-05 11:19 CST on Alex's word in the mini session ("Yes, cut over"). Caddy reloaded (resume.lxrbckl.com -> 127.0.0.1:8190, confirmed through Caddy with TLS before the stop). Stopped, with `docker compose -f ~/rxresume/lxrbckl/compose.yml stop`: `resume_lxrbckl-app-1`, `-postgres-1`, `-browserless-1`, `-seaweed-master-1`, `-seaweed-volume-1`, `-seaweed-filer-1`, `-seaweed-s3-1` (all seven exist only for Reactive Resume; its network has no other member). Nothing removed: volumes `resume_lxrbckl_postgres_data`, `resume_lxrbckl_reactive_resume_data`, `resume_lxrbckl_seaweedfs_data` and image `lxrbckl/reactive-resume:main` stay. Watchtower does not start stopped containers. **Bring it back:** `cp ~/caddyfile.bak-resume-2026-12-05 ~/caddyfile && ~/.caddy/bin/caddy reload --config ~/caddyfile --adapter caddyfile`, then `docker compose -f ~/rxresume/lxrbckl/compose.yml start`.
 
 1. Tell Alex what is about to happen and why, then on his word:
 2. Apply the Caddy change from Task 1 (the address now points at Resume).
@@ -116,7 +116,7 @@ only; do not run them against this install.
 
 ## Task 4: Harah's records
 
-**Status:** open. A pull request to `lxrbckl-labs/Project-Harah`, like every doctrine change.
+**Status:** PR opened 2026-12-05 on lxrbckl-labs/Project-Harah (branch `records/project-resume-live`), not merged.
 
 - `skill/deploy-check/targets.json`: add `lxrbckl-labs/Project-Resume` (image `lxrbckl/resume:main`,
   containers `resume-app-1` and `resume-backup-1`, url `https://resume.lxrbckl.com`), with checks
