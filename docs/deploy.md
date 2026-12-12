@@ -131,6 +131,16 @@ To restore from the second drive, use `/copy/db/…` as the path. Pictures are r
 After a Docker reset (the volume is gone): bring the stack up once so the volume and an empty
 database exist, then restore as above.
 
+### A forgotten password
+
+The owner can change the password in Settings; from then on `RESUME_PASSWORD` no longer signs in.
+If they forget the one they chose, forget it for them, and `RESUME_PASSWORD` works again (no
+restart; every browser is signed out, agent tokens keep working):
+
+```sh
+docker compose -p <project> --env-file deploy/.env.<name> -f deploy/docker-compose.yml exec app node /app/tools/reset-password.mjs
+```
+
 Verified locally on 2026-12-04 with the image built on the MacBook and two stand-in folders for the
 drives: snapshot on both, a missing marker reported as a failure, restore refused while the app was
 running, and a trashed resume back after a restore with the app stopped.

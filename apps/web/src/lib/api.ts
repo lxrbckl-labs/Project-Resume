@@ -94,6 +94,8 @@ export const api = {
     login: (username: string, password: string) =>
       post<Me>("/api/auth/login", { username, password }),
     logout: () => post<Ok>("/api/auth/logout"),
+    changePassword: (current: string, next: string) =>
+      post<Ok>("/api/auth/password", { current, next }),
   },
   resumes: {
     list: (params: { q?: string; filter?: ResumeFilter; tag?: string } = {}) =>

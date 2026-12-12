@@ -23,6 +23,7 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { api } from "@/lib/api";
 import { cn } from "@/lib/utils";
 import { ActivityTab } from "./ActivityTab";
+import { ChangePasswordDialog } from "./ChangePasswordDialog";
 import { TokensTab } from "./TokensTab";
 
 const SECTIONS = [
@@ -336,6 +337,7 @@ function AccountTab() {
   const me = useMe();
   const logout = useLogout();
   const navigate = useNavigate();
+  const [changingPassword, setChangingPassword] = useState(false);
 
   const facts = [
     { label: "Username", value: me.data?.username },
@@ -350,10 +352,9 @@ function AccountTab() {
           Account
         </h2>
         <p className="text-sm text-muted-foreground">
-          Resume has one user. The username and password are set by the container's environment
-          variables (<code className="font-mono text-xs">RESUME_USERNAME</code> and{" "}
-          <code className="font-mono text-xs">RESUME_PASSWORD</code>): change them there and restart
-          the container.
+          Resume has one user. The username is set by the container's{" "}
+          <code className="font-mono text-xs">RESUME_USERNAME</code>; the password starts as{" "}
+          <code className="font-mono text-xs">RESUME_PASSWORD</code> and can be changed here.
         </p>
       </div>
       <dl className="divide-y rounded-xl border bg-card">
@@ -366,6 +367,19 @@ function AccountTab() {
           </div>
         ))}
       </dl>
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border bg-card px-4 py-3">
+        <div className="min-w-0">
+          <p className="text-sm font-medium">Password</p>
+          <p className="text-sm text-muted-foreground">
+            Change it any time. Other browsers are signed out when you do.
+          </p>
+        </div>
+        <Button variant="outline" onClick={() => setChangingPassword(true)}>
+          <KeyRound data-icon="inline-start" />
+          Change password
+        </Button>
+      </div>
+      <ChangePasswordDialog open={changingPassword} onOpenChange={setChangingPassword} />
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border bg-card px-4 py-3">
         <div className="min-w-0">
           <p className="text-sm font-medium">Sign out</p>

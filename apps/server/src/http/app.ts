@@ -5,6 +5,7 @@ import {
   type Actor,
   agentTokenInput,
   appSettingsInput,
+  changePasswordInput,
   createResumeInput,
   FONT_SLUGS,
   instructionInput,
@@ -276,6 +277,12 @@ export function createApp(services: Services): Hono {
     const session = getCookie(c, COOKIE);
     if (session) accounts.logout(session);
     deleteCookie(c, COOKIE, { path: "/" });
+    return c.json({ ok: true });
+  });
+
+  api.post("/auth/password", async (c) => {
+    const input = parse(changePasswordInput, await body(c));
+    accounts.changePassword(getCookie(c, COOKIE) ?? "", input.current, input.next);
     return c.json({ ok: true });
   });
 

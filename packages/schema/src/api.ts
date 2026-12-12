@@ -342,3 +342,15 @@ export interface Me {
 }
 
 export const loginInput = z.object({ username: z.string(), password: z.string() });
+
+/** The shortest password the app accepts, from the environment or set in Settings. */
+export const PASSWORD_MIN_LENGTH = 12;
+
+export const changePasswordInput = z.object({
+  current: z.string().min(1, "Enter your current password."),
+  next: z
+    .string()
+    .min(PASSWORD_MIN_LENGTH, `The new password needs at least ${PASSWORD_MIN_LENGTH} characters.`)
+    .max(200),
+});
+export type ChangePasswordInput = z.infer<typeof changePasswordInput>;

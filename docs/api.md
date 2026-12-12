@@ -20,6 +20,7 @@ services.
 |---|---|---|
 | `POST /api/auth/login` | `{ username, password }` | `Me` (sets the cookie); 401 on a wrong pair |
 | `POST /api/auth/logout` | | `{ ok: true }` |
+| `POST /api/auth/password` | `{ current, next }` | `{ ok: true }`; keeps a scrypt hash of `next` (12+ characters), which replaces `RESUME_PASSWORD` from then on, and signs out every other browser. 403 on a wrong `current` |
 | `GET /api/me` | | `Me` |
 | `GET /api/resumes?q=&filter=&tag=` | `filter`: all (default, not trashed), base, tailored, trashed | `{ resumes: ResumeSummary[], tags: string[] }` (`tags`: every tag in use). Newest edit first, pinned resumes ahead of the rest |
 | `POST /api/resumes` | `CreateResumeInput` | `Resume` |

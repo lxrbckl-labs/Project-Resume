@@ -1,7 +1,7 @@
-import { createHmac, timingSafeEqual } from "node:crypto";
-import type { Actor, AgentToken } from "@resume/schema";
-import { desc, eq, lt } from "drizzle-orm";
-import type { Config } from "../config.js";
+import { createHmac, randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
+import { type Actor, type AgentToken, PASSWORD_MIN_LENGTH } from "@resume/schema";
+import { desc, eq, lt, ne } from "drizzle-orm";
+import { type Config, DEV_PASSWORD } from "../config.js";
 import type { Db } from "../db/client.js";
 import { agentTokens, meta, sessions } from "../db/schema.js";
 import { AppError, notFound } from "../errors.js";
@@ -23,7 +23,27 @@ const toToken = (row: TokenRow): AgentToken => ({
 const same = (a: string, b: string): boolean =>
   timingSafeEqual(Buffer.from(sha256(a), "hex"), Buffer.from(sha256(b), "hex"));
 
-/** The one account's sign-in (from the environment), browser sessions, and agent tokens. */
+/** The `meta` row holding a password set in Settings. While it exists it replaces RESUME_PASSWORD. */
+export const PASSWORD_KEY = "password_hash";
+
+const hashPassword = (password: string): string => {
+  const salt = randomBytes(16);
+  return `scrypt$${salt.toString("hex")}$${scryptSync(password, salt, 64).toString("hex")}`;
+};
+
+const matchesHash = (password: string, stored: string): boolean => {
+  const [kind, salt, hash] = stored.split("$");
+  if (kind !== "scrypt" || !salt || !hash) return false;
+  const expected = Buffer.from(hash, "hex");
+  const actual = scryptSync(password, Buffer.from(salt, "hex"), expected.length);
+  return actual.length === expected.length && timingSafeEqual(actual, expected);
+};
+
+/**
+ * The one account's sign-in, browser sessions, and agent tokens. The password is RESUME_PASSWORD until
+ * the user changes it in Settings; from then on its scrypt hash in `meta` is used instead, and
+ * deploy/tools/reset-password.mjs removes that hash to fall back to the environment's.
+ */
 export function createAccountsService(db: Db, config: Config, audit: Audit) {
   // Failed sign-ins, to slow down guessing: after 8 in ten minutes, wait.
   const failures: number[] = [];
@@ -36,6 +56,12 @@ export function createAccountsService(db: Db, config: Config, audit: Audit) {
   }
   const signingSecret = secret;
 
+  const storedHash = () => db.select().from(meta).where(eq(meta.key, PASSWORD_KEY)).get()?.value;
+  const passwordMatches = (password: string): boolean => {
+    const stored = storedHash();
+    return stored ? matchesHash(password, stored) : same(password, config.PASSWORD);
+  };
+
   return {
     login(username: string, password: string): { sessionId: string; expiresAt: Date } {
       const now = Date.now();
@@ -46,7 +72,8 @@ export function createAccountsService(db: Db, config: Config, audit: Audit) {
           hint: `Try again in ${wait} seconds.`,
         });
       }
-      const ok = same(username, config.USERNAME) && same(password, config.PASSWORD);
+      const nameOk = same(username, config.USERNAME);
+      const ok = passwordMatches(password) && nameOk;
       if (!ok) {
         failures.push(now);
         throw new AppError("unauthenticated", "The username or password is wrong.");
@@ -63,6 +90,39 @@ export function createAccountsService(db: Db, config: Config, audit: Audit) {
         .run();
       audit.record({ type: "user", label: "You" }, "session.started", "session", null, "Signed in");
       return { sessionId, expiresAt };
+    },
+
+    /**
+     * Change the password from Settings. Needs the current one, keeps only a hash of the new one, and
+     * signs out every other browser (agent tokens keep working).
+     */
+    changePassword(sessionId: string, current: string, next: string): void {
+      if (!passwordMatches(current))
+        throw new AppError("forbidden", "The current password is wrong.");
+      if (next.length < PASSWORD_MIN_LENGTH)
+        throw new AppError(
+          "invalid_input",
+          `The new password needs at least ${PASSWORD_MIN_LENGTH} characters.`,
+        );
+      if (next === DEV_PASSWORD)
+        throw new AppError("invalid_input", "That is the development password; choose another.");
+      if (next === current)
+        throw new AppError("invalid_input", "The new password is the same as the current one.");
+      const value = hashPassword(next);
+      db.insert(meta)
+        .values({ key: PASSWORD_KEY, value })
+        .onConflictDoUpdate({ target: meta.key, set: { value } })
+        .run();
+      db.delete(sessions)
+        .where(ne(sessions.idHash, sha256(sessionId)))
+        .run();
+      audit.record(
+        { type: "user", label: "You" },
+        "password.changed",
+        "session",
+        null,
+        "Changed the password and signed out other browsers",
+      );
     },
 
     logout(sessionId: string): void {

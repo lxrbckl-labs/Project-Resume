@@ -99,6 +99,42 @@ describe("sign-in", () => {
     expect(response.status).toBe(403);
   });
 
+  it("changes the password from Settings, and signs out other browsers", async () => {
+    const t = setup();
+    await t.login();
+    const other = t.services.accounts.login("admin", "resume").sessionId;
+    expect(t.services.accounts.sessionValid(other)).toBe(true);
+
+    const change = (current: string, next: string) =>
+      t.call("POST", "/api/auth/password", { current, next });
+    expect((await change("wrong-password", "a-new-password-1")).status).toBe(403);
+    expect((await change("resume", "short")).status).toBe(400);
+    expect((await change("resume", "a-new-password-1")).status).toBe(200);
+
+    // This browser stays signed in; the other one is signed out.
+    expect((await t.call("GET", "/api/me")).status).toBe(200);
+    expect(t.services.accounts.sessionValid(other)).toBe(false);
+
+    // The old password stops working and the new one works, and only a hash is kept.
+    expect(
+      (await t.call("POST", "/api/auth/login", { username: "admin", password: "resume" })).status,
+    ).toBe(401);
+    expect(
+      (await t.call("POST", "/api/auth/login", { username: "admin", password: "a-new-password-1" }))
+        .status,
+    ).toBe(200);
+    expect((await change("a-new-password-1", "a-new-password-1")).status).toBe(400);
+  });
+
+  it("refuses a password change without a session", async () => {
+    const t = setup();
+    const response = await t.call("POST", "/api/auth/password", {
+      current: "resume",
+      next: "a-new-password-1",
+    });
+    expect(response.status).toBe(401);
+  });
+
   it("requires real credentials in production", () => {
     expect(() => loadConfig({ NODE_ENV: "production" })).toThrow(/RESUME_USERNAME/);
     expect(() =>
