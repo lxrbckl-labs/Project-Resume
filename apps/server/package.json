@@ -29,7 +29,7 @@
     "@modelcontextprotocol/sdk": "1.32.2",
     "better-sqlite3": "13.2.0",
     "drizzle-orm": "0.45.4",
-    "hono": "4.13.18",
+    "hono": "4.13.28",
     "mammoth": "1.13.0",
     "puppeteer-core": "26.0.0",
     "unpdf": "2.2.3",
